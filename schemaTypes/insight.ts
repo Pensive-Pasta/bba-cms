@@ -38,6 +38,7 @@ export default defineType({
         { type: 'textBlock' },
         { type: 'imageBlock' },
         { type: 'galleryBlock' },
+        { type: 'youtubeVideoBlock' },
       ],
     },
     { name: 'seo', title: 'SEO', type: 'seo' }

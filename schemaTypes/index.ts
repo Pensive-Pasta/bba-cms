@@ -1,3 +1,4 @@
+import youtubeVideoBlock from './youtubeVideoBlock'
 import seo from './seo'
 import workPage from "./workPage";
 import project from "./project";
@@ -12,4 +13,4 @@ import contactPage from "./contactPage";
 import homePage from "./homePage";
 import legalPage from "./legalPage";
 
-export const schemaTypes = [seo, homePage, contactPage, legalPage, workPage, insightPage, insight, studioPage, person, project, textBlock, imageBlock, galleryBlock];
+export const schemaTypes = [seo, homePage, contactPage, legalPage, workPage, insightPage, insight, studioPage, person, project, textBlock, imageBlock, galleryBlock, youtubeVideoBlock];

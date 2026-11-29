@@ -98,3 +98,28 @@ npx sanity exec scripts/prepare-launch-seo.mjs --with-user-token -- --publish
 It fills only the reviewed missing metadata/descriptions, preserves all other content,
 backs up the affected documents and applies one revision-locked transaction. A repeat
 plan after publication reports zero updates.
+
+
+## YouTube Video blocks
+
+In a Project's **Case Study → Content Blocks**, or an Insight's **Content Blocks**,
+choose **YouTube Video**, paste the required YouTube URL and optionally enter a caption.
+Drag the block to position it among the existing text, images and galleries. Both standard
+`youtube.com/watch?v=7RHrlLThTTo` and `youtu.be/7RHrlLThTTo` links are supported, including
+share/query parameters. The preview shows the caption (or YouTube Video) and video ID.
+There are no layout or playback settings.
+
+The reusable `youtubeVideoBlock` schema and `youtubeUrl.js` helper are registered in
+`schemaTypes/index.ts` and included in the two existing content arrays. Keep URL parsing
+in sync with `bba-site/src/lib/youtube.ts`. The frontend preserves block order, uses local
+lazy thumbnails and only loads the privacy-enhanced player after a separate per-video
+choice. The analytics cookie preference remains independent.
+
+Deploy Studio and the frontend support before publishing video blocks. Publish the edited
+Project or Insight, then rebuild the static Astro site. No migration is required. Keep
+Legal Information's third-party video description consistent with the inline frontend
+notice; privacy-enhanced YouTube mode does not guarantee cookie compliance.
+
+Validate all schemas with `node --experimental-strip-types --test scripts/*.test.mjs`,
+run `npx tsc --noEmit --incremental false`, lint changed files with `npx eslint`, and run
+`npm run build`. The dedicated tests are `scripts/youtube-schema.test.mjs`.

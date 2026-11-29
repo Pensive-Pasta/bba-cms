@@ -139,6 +139,7 @@ export default defineType({
         { type: 'textBlock' },
         { type: 'imageBlock' },
         { type: 'galleryBlock' },
+        { type: 'youtubeVideoBlock' },
       ],
     },
     {
