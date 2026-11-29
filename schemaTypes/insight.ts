@@ -16,6 +16,12 @@ export default defineType({
   initialValue: () => new Date().toISOString(),
 },
     {
+      name: 'actualPublishedAt',
+      title: 'Actual publication date (optional)',
+      type: 'datetime',
+      description: 'Set when this article is first published. Used for structured data when the displayed Published Date is backdated. Leave empty on drafts; existing articles fall back to Published Date.',
+    },
+    {
       name: 'type',
       title: 'Type',
       type: 'string',

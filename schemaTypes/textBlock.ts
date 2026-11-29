@@ -18,7 +18,22 @@ export default {
             decorators: [
               { title: 'Strong', value: 'strong' },
             ],
-            annotations: [],
+            annotations: [
+              {
+                name: 'link',
+                title: 'Link',
+                type: 'object',
+                fields: [
+                  {
+                    name: 'href',
+                    title: 'URL or site path',
+                    type: 'url',
+                    description: 'Use an external URL or a site path such as /work/lakeside-activity-centre.',
+                    validation: (rule: any) => rule.required().uri({allowRelative: true, scheme: ['http', 'https', 'mailto', 'tel']}),
+                  },
+                ],
+              },
+            ],
           },
           lists: [],
         },

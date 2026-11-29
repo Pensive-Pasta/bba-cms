@@ -37,6 +37,10 @@ export default defineType({
       description: 'Include this published project in the complete index. No photographs or project page are needed.',
     }),
     defineField({
+      name: 'excludeFromHomepage', title: 'Exclude from homepage', type: 'boolean', group: 'website', initialValue: false,
+      description: 'Exclude this project from homepage media, postcode and fallback tiles. Its Work grid selection, Index inclusion and project page are independent.',
+    }),
+    defineField({
       name: 'caseStudyEnabled', title: 'Enable project page', type: 'boolean', group: 'website', initialValue: false,
       description: 'Enable the detail URL when its media and editorial content are ready. Home Page and Work Page have independent ordered selections.',
       validation: (rule) => rule.custom((enabled, context) => {
