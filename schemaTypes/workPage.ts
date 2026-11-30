@@ -6,13 +6,20 @@ export default defineType({
   type: 'document',
   fields: [
     { name: 'title', title: 'Page Title', type: 'string' },
+    { name: 'description', title: 'Intro', type: 'text', description: 'Introduction shown at the top of the page.' },
     {
-      name: 'projects', title: 'Work grid case studies', type: 'array',
-      description: 'Select published case studies and drag to reorder. Only enabled project pages with photography appear. The complete Work index is independent of this selection.',
+      name: 'featuredPage',
+      title: 'Next page link',
+      type: 'object',
+      description: 'Enter a destination such as /work. The link text is generated automatically.',
+      fields: [{ name: 'pageSlug', title: 'Destination slug', type: 'string' }],
+    },
+    {
+      name: 'projects', title: 'Work grid projects', type: 'array',
+      description: 'Choose projects and drag to reorder. Only enabled project pages with photography appear. This does not change the Work index.',
       of: [{ type: 'reference', to: [{ type: 'project' }], options: { filter: 'caseStudyEnabled == true && defined(heroImage.asset)' } }],
       validation: (rule) => rule.unique(),
     },
-    { name: 'description', title: 'Page Description', type: 'text' },
         { name: 'seo', title: 'SEO', type: 'seo' }
   ],
 });

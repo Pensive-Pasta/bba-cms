@@ -28,11 +28,19 @@ test('enabling a page requires meaningful editorial text rather than an empty bl
   assert.equal((await rule.validate(false, context('caseStudyEnabled', 'boolean'))).length, 0)
 })
 
-test('new projects never default into a view or classification and existing content remains grouped', () => {
+test('new projects keep their visibility defaults and use a continuous form with advanced settings', () => {
   assert.equal(field('type').title, 'Context')
   assert.equal(field('type').initialValue, undefined)
   assert.equal(field('includeInWorkIndex').initialValue, false)
   assert.equal(field('caseStudyEnabled').initialValue, false)
   assert.deepEqual(field('typology').options.list, ['Private Residential', 'Residential', 'Workplace', 'Community', 'Sport', 'Retail'])
-  assert.ok(project.fields.every((item) => project.groups.some((group) => group.name === item.group)))
+  assert.equal(project.groups, undefined)
+  assert.ok(project.fields.every((item) => item.group === undefined))
+  assert.deepEqual(project.fieldsets, [{name: 'advanced', title: 'Advanced settings', options: {collapsible: true, collapsed: true}}])
+  assert.deepEqual(project.fields.filter((item) => item.fieldset === 'advanced').map((item) => item.name), [
+    'includeInWorkIndex', 'excludeFromHomepage', 'caseStudyEnabled',
+  ])
+  assert.deepEqual(project.fields.slice(-4).map((item) => item.name), [
+    'includeInWorkIndex', 'excludeFromHomepage', 'caseStudyEnabled', 'seo',
+  ])
 })

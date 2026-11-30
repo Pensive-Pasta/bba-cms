@@ -29,7 +29,7 @@ test('YouTube URLs reject unsafe hosts, paths, schemes and malformed IDs', () =>
 })
 
 test('previews identify the video without requiring network requests', () => {
-  assert.deepEqual(video.preview.prepare({}), {title: 'YouTube Video', subtitle: 'Add a valid YouTube URL'})
+  assert.deepEqual(video.preview.prepare({}), {title: 'YouTube Video Block', subtitle: 'Add a valid YouTube URL'})
   assert.deepEqual(video.preview.prepare({url: 'https://youtu.be/7RHrlLThTTo', caption: ' Project tour '}), {title: 'Project tour', subtitle: 'YouTube · 7RHrlLThTTo'})
 })
 

@@ -6,12 +6,29 @@ export default defineType({
   title: "Home Page",
   type: "document",
 
+  fieldsets: [{
+    name: "landing",
+    title: "First-visit landing screen",
+    options: { collapsible: true, collapsed: true },
+  }],
+
   fields: [
     defineField({ name: "title", title: "Title", type: "string" }),
-    defineField({ name: "intro", title: "Intro", type: "text" }),
+    defineField({ name: "intro", title: "Intro", type: "text", description: "Introduction shown at the top of the page." }),
+    defineField({
+      name: "featuredPage",
+      title: "Next page link",
+      type: "object",
+      description: "Enter a destination such as /work. The link text is generated automatically.",
+      fields: [
+        defineField({ name: "pageTitle", title: "Page Title", type: "string", hidden: true }),
+        defineField({ name: "pageSlug", title: "Destination slug", type: "string" }),
+      ],
+    }),
     defineField({
       name: "projectTiles", title: "Homepage project tiles", type: "array",
-      description: "Drag to reorder the existing cells. Media tiles reuse a Project's hero. White postcode tiles never link. Leave their Project empty until its identity is confirmed.",
+      hidden: true,
+      description: "Drag to reorder tiles. Media tiles use the selected project's hero image or video. White postcode tiles never link.",
       validation: (rule) => rule.max(16),
       of: [{
         name: "projectTile", title: "Project / postcode tile", type: "object",
@@ -23,24 +40,14 @@ export default defineType({
         preview: { select: { title: "project.title", postcode: "project.postCode", label: "label", display: "display", media: "project.heroImage" }, prepare({ title, postcode, label, display, media }) { return { title: title || label || "Choose a project or postcode", subtitle: display === "media" ? "Project media" : `White postcode: ${postcode || label || ""}`, media }; } },
       }],
     }),
-    // Visitor introduction content. Optional so existing documents remain valid.
-    defineField({ name: "landingHeading", title: "Visitor introduction heading", type: "string", description: "Short heading over the full-screen introduction. Falls back to the homepage title." }),
-    defineField({ name: "landingText", title: "Visitor introduction supporting text", type: "text", rows: 3 }),
-    defineField({ name: "heroImage", title: "Visitor introduction desktop image", type: "image", options: { hotspot: true }, fields: [...imageAccessibilityFields()], description: "A single architectural image. Also the fallback for video; the website uses its existing Copper House photograph if empty." }),
-    defineField({ name: "heroVideo", title: "Visitor introduction desktop video", type: "file", options: { accept: "video/mp4,video/webm" }, description: "Optional short, compressed video without audio. Keep an image for reduced motion and playback failures.", validation: rule => rule.custom(file => !file?.asset?._ref || /-(mp4|webm)$/i.test(file.asset._ref) ? true : "Please upload an MP4 or WebM video.") }),
-    defineField({ name: "mobileHeroImage", title: "Visitor introduction mobile image", type: "image", options: { hotspot: true }, fields: [...imageAccessibilityFields()], description: "Optional portrait-friendly alternative. If supplied without a mobile video, this replaces desktop video on mobile." }),
-    defineField({ name: "mobileHeroVideo", title: "Visitor introduction mobile video", type: "file", options: { accept: "video/mp4,video/webm" }, description: "Optional compressed portrait-friendly video without audio. Otherwise mobile image, then desktop video/image is used.", validation: rule => rule.custom(file => !file?.asset?._ref || /-(mp4|webm)$/i.test(file.asset._ref) ? true : "Please upload an MP4 or WebM video.") }),
+    // Flat fields keep existing landing content and media selections intact.
+    defineField({ name: "landingHeading", title: "Heading", type: "text", rows: 3, fieldset: "landing", description: "Add line breaks where you want them. If blank, uses ‘Progressive places for living, working, learning and community.’" }),
+    defineField({ name: "heroImage", title: "Desktop image", type: "image", fieldset: "landing", options: { hotspot: true }, fields: [...imageAccessibilityFields()], description: "Background shown before the video plays. If empty, the site's existing fallback image is used." }),
+    defineField({ name: "heroVideo", title: "Desktop video", type: "file", fieldset: "landing", options: { accept: "video/mp4,video/webm" }, description: "MP4 or WebM, played without sound. Visitors enter automatically when it ends or cannot play. Without video, or with reduced motion, they go straight in.", validation: rule => rule.custom(file => !file?.asset?._ref || /-(mp4|webm)$/i.test(file.asset._ref) ? true : "Please upload an MP4 or WebM video.") }),
+    defineField({ name: "mobileHeroImage", title: "Mobile image", type: "image", fieldset: "landing", options: { hotspot: true }, fields: [...imageAccessibilityFields()], description: "Optional portrait background; otherwise the desktop image is used. Without a mobile video, choosing this skips the desktop video and opens the site directly on mobile." }),
+    defineField({ name: "mobileHeroVideo", title: "Mobile video", type: "file", fieldset: "landing", options: { accept: "video/mp4,video/webm" }, description: "Optional MP4 or WebM for mobile, played without sound. If empty, uses the desktop video unless a mobile image is selected.", validation: rule => rule.custom(file => !file?.asset?._ref || /-(mp4|webm)$/i.test(file.asset._ref) ? true : "Please upload an MP4 or WebM video.") }),
+    defineField({ name: "landingText", title: "Visitor introduction supporting text", type: "text", rows: 3, hidden: true }),
 
-    defineField({
-      name: "featuredPage",
-      title: "Featured Page",
-      type: "object",
-      fields: [
-        defineField({ name: "pageTitle", title: "Page Title", type: "string" }),
-        defineField({ name: "pageSlug", title: "Page Slug", type: "string" }),
-      ],
-    }),
-    
     defineField({ name: 'seo', title: 'SEO', type: 'seo' }),
   ],
 });

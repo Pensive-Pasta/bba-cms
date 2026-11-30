@@ -1,4 +1,5 @@
 import { defineType } from 'sanity';
+import ContentBlocksInput from '../components/ContentBlocksInput.js';
 
 export default defineType({
   name: 'insight',
@@ -10,7 +11,7 @@ export default defineType({
     {
   name: 'publishedAt',
   title: 'Published Date',
-  description: 'Displayed article date. Use Publish or Unpublish to control visibility; this date does not schedule publication.',
+  description: 'The date shown on the article. This does not schedule publication.',
   validation: (rule) => rule.required(),
   type: 'datetime',
   initialValue: () => new Date().toISOString(),
@@ -19,7 +20,7 @@ export default defineType({
       name: 'actualPublishedAt',
       title: 'Actual publication date (optional)',
       type: 'datetime',
-      description: 'Set when this article is first published. Used for structured data when the displayed Published Date is backdated. Leave empty on drafts; existing articles fall back to Published Date.',
+      description: 'For backdated articles, enter the date the article was first published. Otherwise leave blank.',
     },
     {
       name: 'type',
@@ -38,8 +39,9 @@ export default defineType({
     {
       name: 'contentBlocks',
       title: 'Content Blocks',
-      description: 'Manage article readiness editorially. Published Insights appear on the website regardless of their content.',
+      description: "Edit and preview your content as a draft, then publish when you're ready for it to go live.",
       type: 'array',
+      components: {input: ContentBlocksInput},
       of: [
         { type: 'textBlock' },
         { type: 'imageBlock' },

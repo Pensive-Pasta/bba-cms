@@ -6,7 +6,14 @@ export default defineType({
   type: 'document',
   fields: [
     { name: 'title', title: 'Title', type: 'string' },
-    { name: 'description', title: 'Introduction', type: 'text', description: 'Optional editorial introduction for the Insights page.' },
+    { name: 'description', title: 'Intro', type: 'text', description: 'Introduction shown at the top of the page.' },
+    {
+      name: 'featuredPage',
+      title: 'Next page link',
+      type: 'object',
+      description: 'Enter a destination such as /work. The link text is generated automatically.',
+      fields: [{ name: 'pageSlug', title: 'Destination slug', type: 'string' }],
+    },
             { name: 'seo', title: 'SEO', type: 'seo' }
   ],
 });

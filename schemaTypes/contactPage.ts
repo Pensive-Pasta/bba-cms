@@ -32,7 +32,14 @@ export default defineType({
   },
   fields: [
     defineField({ name: "title", title: "Page Title", type: "string", validation: (r) => r.required() }),
-    defineField({ name: "description", title: "Intro Description", type: "text", rows: 6, validation: (r) => r.required() }),
+    defineField({ name: "description", title: "Intro", type: "text", rows: 6, description: "Introduction shown at the top of the page.", validation: (r) => r.required() }),
+    defineField({
+      name: "featuredPage",
+      title: "Next page link",
+      type: "object",
+      description: "Enter a destination such as /work. The link text is generated automatically.",
+      fields: [defineField({ name: "pageSlug", title: "Destination slug", type: "string" })],
+    }),
     defineField({ name: "email", title: "Email", type: "email", validation: (r) => r.required() }),
     defineField({
       name: "tel",

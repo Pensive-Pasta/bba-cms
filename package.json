@@ -17,8 +17,10 @@
     "sanity"
   ],
   "dependencies": {
+    "@sanity/icons": "^3.8.0",
     "@sanity/image-url": "^1.1.0",
     "@sanity/preview-url-secret": "^3.0.0",
+    "@sanity/ui": "^3.3.5",
     "@sanity/vision": "^4.22.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",

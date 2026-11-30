@@ -1,48 +1,63 @@
 import { defineType } from 'sanity';
+import ContentBlocksInput from '../components/ContentBlocksInput.js';
 
 export default defineType({
   name: 'studioPage',
   title: 'Studio Page',
   type: 'document',
-  groups: [
-    { name: 'profile', title: 'Profile' },
-    { name: 'people', title: 'People' },
-    { name: 'values', title: 'Values' },
-    { name: 'awards', title: 'Awards' },
-  ],
   fields: [
+    { name: 'title', title: 'Title', type: 'string', description: 'Page heading. If blank, uses Studio.' },
+    {
+      name: 'intro',
+      title: 'Intro',
+      type: 'text',
+      description: 'Introduction shown at the top of the page.',
+    },
+    {
+      name: 'featuredPage',
+      title: 'Next page link',
+      type: 'object',
+      description: 'Enter a destination such as /work. The link text is generated automatically.',
+      fields: [{ name: 'pageSlug', title: 'Destination slug', type: 'string' }],
+    },
     {
       name: 'profileBlocks',
       title: 'Profile Content',
       type: 'array',
-      group: 'profile',
+      hidden: true,
+      of: [{ type: 'textBlock' }, { type: 'imageBlock' }, { type: 'galleryBlock' }],
+    },
+    {
+      name: 'peopleBlocks',
+      title: 'People Content',
+      type: 'array',
+      components: {input: ContentBlocksInput},
       of: [{ type: 'textBlock' }, { type: 'imageBlock' }, { type: 'galleryBlock' }],
     },
     {
   name: 'peopleIntro',
   title: 'People Intro Text',
-  type: 'textBlock', // reuse your existing textBlock schema
-  group: 'people',
+  type: 'textBlock',
+  hidden: true,
 },
 {
   name: 'people',
   title: 'People List',
   type: 'array',
-  group: 'people',
   of: [{ type: 'person' }],
 },
     {
       name: 'valuesBlocks',
       title: 'Values Content',
       type: 'array',
-      group: 'values',
+      components: {input: ContentBlocksInput},
       of: [{ type: 'textBlock' }, { type: 'imageBlock' }, { type: 'galleryBlock' }],
     },
     {
       name: 'awardsBlocks',
       title: 'Awards Content',
       type: 'array',
-      group: 'awards',
+      components: {input: ContentBlocksInput},
       of: [{ type: 'textBlock' }, { type: 'imageBlock' }, { type: 'galleryBlock' }],
     },
 

@@ -3,7 +3,7 @@ import {youtubeVideoId} from './youtubeUrl.js'
 
 export default defineType({
   name: 'youtubeVideoBlock',
-  title: 'YouTube Video',
+  title: 'YouTube Video Block',
   type: 'object',
   fields: [
     defineField({
@@ -21,7 +21,7 @@ export default defineType({
     prepare({url, caption}) {
       const id = youtubeVideoId(url)
       return {
-        title: caption?.trim() || 'YouTube Video',
+        title: caption?.trim() || 'YouTube Video Block',
         subtitle: id ? `YouTube · ${id}` : 'Add a valid YouTube URL',
       }
     },

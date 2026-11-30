@@ -38,9 +38,9 @@ test('Gallery previews support empty values, a thumbnail, heading and image coun
 })
 
 
-test('Editorial is opt-in and exposes reusable image placement without requiring captions', () => {
+test('New galleries default to editorial and expose reusable image placement without requiring captions', () => {
   const presentation = gallery.fields.find((field) => field.name === 'presentation')
-  assert.equal(presentation.initialValue, 'scroll')
+  assert.equal(gallery.initialValue.presentation, 'editorial')
   assert.deepEqual(presentation.options.list.map((item) => item.value), ['scroll', 'editorial'])
   const layout = image.fields.find((field) => field.name === 'editorialLayout')
   assert.equal(layout.initialValue, 'auto')

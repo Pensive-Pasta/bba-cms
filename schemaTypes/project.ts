@@ -1,20 +1,19 @@
 import {imageAccessibilityFields} from './imageAccessibility.js'
 import { defineField, defineType } from 'sanity';
+import ContentBlocksInput from '../components/ContentBlocksInput.js';
 
 export default defineType({
   name: 'project',
   title: 'Project',
   type: 'document',
-  groups: [
-    { name: 'information', title: 'Project Information', default: true },
-    { name: 'website', title: 'Website' },
-    { name: 'media', title: 'Media' },
-    { name: 'caseStudy', title: 'Case Study' },
-    { name: 'seo', title: 'SEO' },
-  ],
+  fieldsets: [{
+    name: 'advanced',
+    title: 'Advanced settings',
+    options: {collapsible: true, collapsed: true},
+  }],
   fields: [
     defineField({
-      name: 'projectNumber', title: 'Project Number', type: 'string', group: 'information',
+      name: 'projectNumber', title: 'Project Number', type: 'string',
       description: 'BBA project number. Keep this stable so future spreadsheet updates match this record.',
       validation: (rule) => rule.custom(async (value, context) => {
         if (!value) return true;
@@ -27,35 +26,14 @@ export default defineType({
       }),
     }),
     defineField({
-      name: 'typology', title: 'Typology', type: 'string', group: 'information',
+      name: 'typology', title: 'Typology', type: 'string',
       options: { list: ['Private Residential', 'Residential', 'Workplace', 'Community', 'Sport', 'Retail'] },
       validation: (rule) => rule.custom((value, context) =>
         context.document?.includeInWorkIndex && !value ? 'Enter a typology for the Work index.' : true),
     }),
-    defineField({
-      name: 'includeInWorkIndex', title: 'Include in Work index', type: 'boolean', group: 'website', initialValue: false,
-      description: 'Include this published project in the complete index. No photographs or project page are needed.',
-    }),
-    defineField({
-      name: 'excludeFromHomepage', title: 'Exclude from homepage', type: 'boolean', group: 'website', initialValue: false,
-      description: 'Exclude this project from homepage media, postcode and fallback tiles. Its Work grid selection, Index inclusion and project page are independent.',
-    }),
-    defineField({
-      name: 'caseStudyEnabled', title: 'Enable project page', type: 'boolean', group: 'website', initialValue: false,
-      description: 'Enable the detail URL when its media and editorial content are ready. Home Page and Work Page have independent ordered selections.',
-      validation: (rule) => rule.custom((enabled, context) => {
-        if (!enabled) return true;
-        const document = context.document;
-        const blocks = (document?.contentBlocks ?? []) as { _type: string; content?: { children?: { text?: string }[] }[] }[];
-        const hasText = blocks.some((block) => block._type === 'textBlock' &&
-          block.content?.some((paragraph) => paragraph.children?.some((span) => span.text?.trim())));
-        if (!hasText) return 'Add editorial text before enabling the project page.';
-        return true;
-      }),
-    }),
-    { name: 'title', title: 'Public Project Name', type: 'string', group: 'information', validation: (rule) => rule.required() },
+    { name: 'title', title: 'Public Project Name', type: 'string', validation: (rule) => rule.required() },
     {
-      name: 'slug', title: 'Slug', type: 'slug', group: 'caseStudy',
+      name: 'slug', title: 'Slug', type: 'slug',
       options: { source: 'title', maxLength: 96 },
       description: 'Only needed for a project page. Preserve existing slugs to keep published URLs.',
       validation: (rule) => rule.custom((value, context) => context.document?.caseStudyEnabled &&
@@ -63,21 +41,20 @@ export default defineType({
         ? 'Enter a valid slug before enabling the project page.' : true),
     },
     {
-      name: 'postCode', title: 'Code / outward postcode', type: 'string', group: 'information',
+      name: 'postCode', title: 'Code / outward postcode', type: 'string',
       description: 'Public outward code, for example PE8. Reused by project tiles and the index.',
       validation: (rule) => rule.custom((value, context) => context.document?.includeInWorkIndex && !value
         ? 'Enter a code for the Work index.' : true),
     },
     {
-      name: 'county', title: 'County', type: 'string', group: 'information',
+      name: 'county', title: 'County', type: 'string',
       validation: (rule) => rule.custom((value, context) => context.document?.includeInWorkIndex && !value
         ? 'Enter a county for the Work index.' : true),
     },
-    { name: 'year', title: 'Year', type: 'number', group: 'information' },
+    { name: 'year', title: 'Year', type: 'number' },
     {
       name: 'type',
       title: 'Context',
-      group: 'information',
       type: 'string',
       options: {
         list: ['urban', 'inter-urban', 'rural'],
@@ -88,7 +65,6 @@ export default defineType({
     },
     {
   name: 'heroImage',
-  group: 'media',
   validation: (rule) => rule.custom((value, context) => context.document?.caseStudyEnabled && !(value as { asset?: { _ref?: string } } | undefined)?.asset?._ref
     ? 'Select a hero image or video poster before enabling the project page.' : true),
   title: 'Hero Image',
@@ -100,7 +76,6 @@ export default defineType({
   },
     defineField({
       name: 'heroVideo',
-      group: 'media',
       title: 'Desktop hero video (optional)',
       type: 'file',
       options: { accept: 'video/mp4,video/webm' },
@@ -113,7 +88,6 @@ export default defineType({
     }),
     defineField({
       name: 'mobileHeroImage',
-      group: 'media',
       title: 'Mobile hero image (optional)',
       type: 'image',
       options: { hotspot: true },
@@ -122,7 +96,6 @@ export default defineType({
     }),
     defineField({
       name: 'mobileHeroVideo',
-      group: 'media',
       title: 'Mobile hero video (optional)',
       type: 'file',
       options: { accept: 'video/mp4,video/webm' },
@@ -135,10 +108,10 @@ export default defineType({
     }),
     {
       name: 'contentBlocks',
-      group: 'caseStudy',
-      description: 'Build editorial content here while the project page is disabled. Publish the page only when ready.',
+      description: "Edit and preview your content as a draft, then publish when you're ready for it to go live.",
       title: 'Content Blocks',
       type: 'array',
+      components: {input: ContentBlocksInput},
       of: [
         { type: 'textBlock' },
         { type: 'imageBlock' },
@@ -148,7 +121,6 @@ export default defineType({
     },
     {
   name: 'credits',
-  group: 'caseStudy',
   title: 'Credits',
   type: 'array',
   of: [
@@ -164,7 +136,28 @@ export default defineType({
     },
   ],
 },
-    { name: 'seo', title: 'SEO', type: 'seo', group: 'seo' }
+    defineField({
+      name: 'includeInWorkIndex', title: 'Include in Work index', type: 'boolean', fieldset: 'advanced', initialValue: false,
+      description: 'Choose whether this project appears in the Work index. No photographs or full project page are needed.',
+    }),
+    defineField({
+      name: 'excludeFromHomepage', title: 'Exclude from homepage', type: 'boolean', fieldset: 'advanced', initialValue: false,
+      description: 'Keep this project off the homepage. Its Work grid, Work index and project page settings stay unchanged.',
+    }),
+    defineField({
+      name: 'caseStudyEnabled', title: 'Enable project page', type: 'boolean', fieldset: 'advanced', initialValue: false,
+      description: 'Include a full project page on the website. A slug, hero image and text are required; drafts can be previewed either way.',
+      validation: (rule) => rule.custom((enabled, context) => {
+        if (!enabled) return true;
+        const document = context.document;
+        const blocks = (document?.contentBlocks ?? []) as { _type: string; content?: { children?: { text?: string }[] }[] }[];
+        const hasText = blocks.some((block) => block._type === 'textBlock' &&
+          block.content?.some((paragraph) => paragraph.children?.some((span) => span.text?.trim())));
+        if (!hasText) return 'Add editorial text before enabling the project page.';
+        return true;
+      }),
+    }),
+    { name: 'seo', title: 'SEO', type: 'seo' }
   ],
   preview: {
     select: { title: 'title', subtitle: 'postCode', media: 'heroImage' },

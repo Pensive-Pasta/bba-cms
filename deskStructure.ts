@@ -1,11 +1,20 @@
 import { StructureResolver } from 'sanity/structure';
 
-const deskStructure: StructureResolver = (S) =>
-  S.list()
+const deskStructure: StructureResolver = (S) => {
+  const projectList = S.documentTypeList('project').title('Projects');
+  const projects = projectList
+    // Keep old nested document URLs working without showing those extra lists.
+    .child((id) => ['caseStudies', 'indexOnly', 'project'].includes(id)
+      ? projectList
+      : S.defaultDocument({schemaType: 'project', documentId: id}))
+    .canHandleIntent(projectList.getCanHandleIntent());
+
+  return S.list()
     .title('Content')
     .items([
       // Grouped pages
       S.listItem()
+        .id('pages')
         .title('Pages')
         .child(
           S.list()
@@ -41,17 +50,12 @@ const deskStructure: StructureResolver = (S) =>
 
       // Normal documents
       S.listItem()
+        .id('projects')
         .title('Projects')
-        .child(S.list().title('Projects').items([
-          S.listItem().title('Case Studies').child(
-            S.documentTypeList('project').title('Case Studies').filter('_type == "project" && caseStudyEnabled == true')
-          ),
-          S.listItem().title('Index Only').child(
-            S.documentTypeList('project').title('Index Only').filter('_type == "project" && includeInWorkIndex == true && coalesce(caseStudyEnabled, false) == false')
-          ),
-          S.documentTypeListItem('project').title('All Projects'),
-        ])),
+        .schemaType('project')
+        .child(projects),
       S.documentTypeListItem('insight').title('Insights'),
     ]);
+};
 
 export default deskStructure;
